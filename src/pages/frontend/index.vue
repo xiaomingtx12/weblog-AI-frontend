@@ -1,8 +1,9 @@
 <template>
+  <div class="flex flex-col min-h-screen">
   <Header></Header>
 
   <!-- 主内容区域 -->
-  <main class="container max-w-screen-xl mx-auto p-4">
+  <main class="container flex-1 max-w-screen-xl mx-auto p-4">
     <!-- grid 表格布局，分为 4 列 -->
     <div class="grid grid-cols-4 gap-7">
       <!-- 左边栏，占用 3 列 -->
@@ -201,7 +202,7 @@
   </main>
   
   <Footer></Footer>
-
+  </div>
   <!-- AI助手对话框 -->
   <div id="ai-chat-modal" tabindex="-1" aria-hidden="true"
        class="fixed top-0 left-0 right-0 z-50 hidden w-full p-4 overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] max-h-full">
@@ -315,6 +316,7 @@
   />
   <!-- 申请成为作者组件 -->
   <ApplyAuthor />
+
 </template>
 
 

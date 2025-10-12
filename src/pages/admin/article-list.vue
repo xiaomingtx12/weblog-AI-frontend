@@ -38,7 +38,21 @@
         <el-table-column prop="username" label="发布人账号" width="180"/>
         <el-table-column prop="cover" label="封面" width="180">
           <template #default="scope">
-            <el-image style="width: 100px;" :src="scope.row.cover"/>
+            <el-image
+                class="table-cover-image"
+                style="width: 100px;"
+                :src="scope.row.cover || defaultCoverImage"
+                :preview-src-list="[scope.row.cover || defaultCoverImage]"
+                preview-teleported
+                fit="cover"
+                hide-on-click-modal
+            >
+              <template #error>
+                <div class="image-slot">
+                  <el-icon><Picture /></el-icon>
+                </div>
+              </template>
+            </el-image>
           </template>
         </el-table-column>
         <el-table-column prop="isTop" label="是否置顶" width="100">
@@ -251,7 +265,7 @@
 
 <script setup>
 import {ref, reactive} from 'vue'
-import {Search, RefreshRight} from '@element-plus/icons-vue'
+import {Search, RefreshRight,Picture} from '@element-plus/icons-vue'
 import moment from 'moment'
 import {getArticlePageList, deleteArticle, publishArticle, getArticleDetail, updateArticle} from '@/api/admin/article'
 import {formatDate, showMessage, showModel} from '@/composables/utils'
@@ -264,6 +278,9 @@ import {useRouter} from 'vue-router'
 import {Check, Close} from '@element-plus/icons-vue'
 import {updateArticleIsTop, updateArticleIsPublish} from '@/api/admin/article'
 import ArticlePublishDialog from '@/components/ArticlePublishDialog.vue'
+
+// 默认封面图片
+const defaultCoverImage = ref('https://via.placeholder.com/100x60?text=暂无封面')
 
 // 点击置顶事件
 const handleIsTopChange = (row) => {
@@ -664,6 +681,31 @@ const handlePublishCancel = () => {
 /* 指定 select 下拉框宽度 */
 .el-select--large {
   width: 600px;
+}
+
+/* 图片加载失败占位符样式 */
+.image-slot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100px;
+  height: 60px;
+  background: #f5f7fa;
+  color: #909399;
+  font-size: 30px;
+}
+/* 表格封面图片统一高度 */
+.table-cover-image {
+  height: 60px;
+  display: block;
+}
+
+.table-cover-image :deep(.el-image__inner) {
+  height: 60px !important;
+}
+
+.table-cover-image :deep(.el-image__placeholder) {
+  height: 60px;
 }
 </style>
 <style>
