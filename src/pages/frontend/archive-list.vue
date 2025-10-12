@@ -13,16 +13,13 @@
                     <time class="text-lg font-semibold text-gray-900 dark:text-white">{{ archive.month }}</time>
                     <ol class="mt-3 divide-y divider-gray-200 dark:divide-gray-700">
                         <li v-for="(article, index2) in archive.articles" :key="index2">
-                            <a href="#" class="items-center block p-3 sm:flex hover:bg-gray-100 dark:hover:bg-gray-700">
-                                <a @click="goArticleDetailPage(article.id)" class="cursor-pointer">
-                                    <img class="w-24 h-12 mb-3 mr-3 rounded-lg sm:mb-0" :src="article.cover" />
-                                </a>
+                            <a @click="goArticleDetailPage(article.id)" class="items-center block p-3 sm:flex hover:bg-gray-100 dark:hover:bg-gray-700">
+                                <img class="w-24 h-12 mb-3 mr-3 rounded-lg sm:mb-0"
+                                    :src="article.cover"/>
                                 <div class="text-gray-600 dark:text-gray-400">
-                                    <a @click="goArticleDetailPage(article.id)" class="cursor-pointer">
-                                        <h2 class="text-base font-normal text-gray-900">
-                                            {{ article.title }}
-                                        </h2>
-                                    </a>
+                                    <h2 class="text-base font-normal text-gray-900">
+                                        {{ article.title }}
+                                    </h2>
                                     <span
                                         class="inline-flex items-center text-xs font-normal text-gray-500 dark:text-gray-400">
                                         <svg class="inline w-2.5 h-2.5 mr-2 text-gray-400 dark:text-white"
@@ -88,7 +85,7 @@
             <!-- 右边侧边栏，占用一列 -->
             <aside class="col-span-4 md:col-span-1">
                 <!-- 博主信息 -->
-                <UserInfoCard></UserInfoCard>
+<!--                <UserInfoCard></UserInfoCard>-->
 
                 <!-- 分类 -->
                 <CategoryListCard></CategoryListCard>

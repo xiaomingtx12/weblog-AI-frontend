@@ -6,7 +6,6 @@
             <div class="flex items-center">
                 <el-text>分类名称</el-text>
                 <div class="ml-3 w-52 mr-5"><el-input v-model="searchCategoryName" placeholder="请输入（模糊查询）" /></div>
-
                 <el-text>创建日期</el-text>
                 <div class="ml-3 w-30 mr-5">
                     <!-- 日期选择组件（区间选择） -->
@@ -32,6 +31,7 @@
             <!-- 分页列表 -->
             <el-table :data="tableData" border stripe style="width: 100%" v-loading="tableLoading">
                 <el-table-column prop="name" label="分类名称" width="180" />
+                <el-table-column prop="articlesTotal" label="文章数" width="100" />
                 <el-table-column prop="createTime" label="创建时间" width="180" />
                 <el-table-column label="操作">
                     <template #default="scope">
@@ -71,7 +71,7 @@ import { ref, reactive } from 'vue';
 import moment from 'moment'
 import { getCategoryPageList, addCategory, deleteCategory } from '@/api/admin/category'
 import { showMessage, showModel } from '@/composables/utils'
-import FormDialog from '@/components/FormDialog .vue'
+import FormDialog from '@/components/FormDialog.vue'
 
 // 查询条件：开始结束时间
 const startDate = reactive({})

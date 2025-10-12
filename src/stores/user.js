@@ -11,8 +11,8 @@ export const useUserStore = defineStore('user', () => {
   function setUserInfo() {
     // 调用后头获取用户信息接口
     getUserInfo().then(res => {
-        console.log(res);
-      if (res.success == true) {
+        // console.log(res);
+      if (res.success === true) {
         // console.log(res.data.username,"获取用户信息成功");
         userInfo.value = res.data
       }

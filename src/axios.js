@@ -5,8 +5,12 @@ import { useUserStore } from '@/stores/user'
 // 创建 Axios 实例
 const instance = axios.create({
   baseURL: "/api", // 你的 API 基础 URL
-  timeout: 7000, // 请求超时时间
+  timeout: 20000, // 请求超时时间
+  // headers: {
+  //   "Content-Type": "application/json", // 默认请求头
+  // }
 });
+
 // 添加请求拦截器
 instance.interceptors.request.use(
   function (config) {

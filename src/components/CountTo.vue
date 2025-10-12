@@ -1,6 +1,6 @@
 <template>
     <!-- 显示 d.num 属性的四舍五入取整后的值（若不加四舍五入，滚动时会显示小数点后面的数字） -->
-    <div class="font-bold text-2xl">{{ d.num.toFixed(0) }}</div>
+    <div :class="customClass">{{ d.num.toFixed(0) }}</div>
 </template>
 
 <script setup>
@@ -17,11 +17,15 @@ const props = defineProps({
     value: { // 属性值名称
         type: Number, // 类型为数值
         default: 0 // 默认为 0
-    }
+    },
+  customClass: { // 自定义样式
+    type: String, // 字符串类型
+    default: '' // 默认为空
+  }
 })
 
 function animateToValue() {
-    // 从数值 0 滚动到 value 属性指定的值，动画时间为 0.5s 
+    // 从数值 0 滚动到 value 属性指定的值，动画时间为 0.5s
     gsap.to(d, {
         duration: 0.5,
         num: props.value

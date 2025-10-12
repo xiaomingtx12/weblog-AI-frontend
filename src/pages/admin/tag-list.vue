@@ -36,6 +36,7 @@
                         <el-tag class="ml-2" type="success">{{ scope.row.name }}</el-tag>
                     </template>
                 </el-table-column>
+                <el-table-column prop="articlesTotal" label="文章数" width="100" />
                 <el-table-column prop="createTime" label="创建时间" width="180" />
                 <el-table-column label="操作">
                     <template #default="scope">
@@ -85,7 +86,7 @@ import { ref, reactive,nextTick } from 'vue';
 import moment from 'moment'
 import { getTagPageList,addTag,deleteTag } from '@/api/admin/tag'
 import { showMessage, showModel } from '@/composables/utils'
-import FormDialog from '@/components/FormDialog .vue'
+import FormDialog from '@/components/FormDialog.vue'
 
 // 查询条件：开始结束时间
 const startDate = reactive({})

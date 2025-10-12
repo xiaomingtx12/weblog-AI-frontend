@@ -1,11 +1,12 @@
 import nprogress from "nprogress"
 
 // 消息提示
-export function showMessage(message = '提示内容', type = 'success', customClass = '') {
+export function showMessage(message = '提示内容', type = 'success', customClass = '',duration = 1000) {
     return ElMessage({
         type: type,
         message,
         customClass,
+        duration
     })
 }
 
