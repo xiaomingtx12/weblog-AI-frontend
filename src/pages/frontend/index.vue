@@ -343,7 +343,7 @@ import ApplyAuthor from '@/components/ApplyAuthor.vue'
 import {formatDate,showMessage} from "@/composables/utils.js";
 import {useUserStore} from "@/stores/user.js";
 import {listArticleRank, listAuthorRank} from "@/api/frontend/rank.js";
-
+import { usePersistedPagination } from '@/composables/usePersistedPagination'
 
 const userStore = useUserStore()
 // 博客设置
@@ -354,16 +354,21 @@ const router = useRouter()
 // 文章集合
 const articles = ref([])
 // 当前页码
-const current = ref(1)
-// 每页显示的文章数
-const size = ref(10)
+// const current = ref(1)
+// // 每页显示的文章数
+// const size = ref(10)
 // 总文章数
 const total = ref(0)
 // 总共多少页
 const pages = ref(0)
 // 活动标签页
-const activeTab = ref('recommend')
-
+// const activeTab = ref('recommend')
+const { current, size, tab } = usePersistedPagination({
+  defaultPage: 1,
+  defaultSize: 10,
+  defaultTab: 'recommend', // 需要记忆的标签页
+})
+const activeTab = tab
 // 热门文章,假数据
 const hotArticles = ref([])
 // 热门作者
@@ -382,7 +387,7 @@ function getArticles(currentNo) {
     if (res.success) {
       articles.value = res.data
       current.value = res.current
-      size.value = res.size
+      // size.value = res.size
       total.value = res.total
       pages.value = res.pages
     }
@@ -395,7 +400,7 @@ watch(activeTab, (newVal) => {
 })
 
 // 初始化获取文章
-getArticles(current.value)
+// getArticles(current.value)
 
 //todo 跳转作者详情
 const goUserCenter = (userId) => {
@@ -650,7 +655,8 @@ const openArticlePublishDialog = () => {
 onMounted(() => {
   getHotArticles()
   getTopAuthors()
-  initTooltips();
+  initTooltips()
+  getArticles(current.value) // 根据已恢复的 current 加载数据
 })
 </script>
 

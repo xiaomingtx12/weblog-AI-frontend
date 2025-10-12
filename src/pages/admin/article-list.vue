@@ -52,7 +52,11 @@
             />
           </template>
         </el-table-column>
-        <el-table-column prop="createTime" label="发布时间" width="180"/>
+        <el-table-column prop="createTime" label="发布时间" width="180">
+          <template #default="scope">
+            {{ formatDate(scope.row.createTime) }}
+          </template>
+        </el-table-column>
         <el-table-column prop="isPublish" label="是否发布" width="100">
           <template #default="scope">
             <el-switch
@@ -250,7 +254,7 @@ import {ref, reactive} from 'vue'
 import {Search, RefreshRight} from '@element-plus/icons-vue'
 import moment from 'moment'
 import {getArticlePageList, deleteArticle, publishArticle, getArticleDetail, updateArticle} from '@/api/admin/article'
-import {showMessage, showModel} from '@/composables/utils'
+import {formatDate, showMessage, showModel} from '@/composables/utils'
 import {MdEditor} from 'md-editor-v3'
 import 'md-editor-v3/lib/style.css'
 import {uploadFile} from '@/api/admin/file'
@@ -432,7 +436,6 @@ const rules = {
     {min: 1, max: 40, message: '文章标题要求大于1个字符，小于40个字符', trigger: 'blur'},
   ],
   content: [{required: true}],
-  cover: [{required: true}],
   categoryId: [{required: true, message: '请选择文章分类', trigger: 'blur'}],
   tags: [{required: true, message: '请选择文章标签', trigger: 'blur'}],
 }

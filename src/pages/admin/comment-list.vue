@@ -48,7 +48,11 @@
         </el-table-column>
         <el-table-column prop="nickname" label="昵称"/>
         <el-table-column prop="content" label="评论内容"/>
-        <el-table-column prop="createTime" label="发布时间" width="200"/>
+        <el-table-column prop="createTime" label="创建时间" width="180">
+          <template #default="scope">
+            {{ formatDate(scope.row.createTime) }}
+          </template>
+        </el-table-column>
         <el-table-column prop="status" label="状态">
           <template #default="scope">
             <el-tag type="warning" v-if="scope.row.status == 1">待审核</el-tag>
@@ -152,7 +156,7 @@
 import {ref, reactive} from 'vue'
 import {Search, RefreshRight, Delete, Edit, Tickets} from '@element-plus/icons-vue'
 import moment from 'moment'
-import {showMessage, showModel} from '@/composables/utils'
+import {formatDate, showMessage, showModel} from '@/composables/utils'
 import {getCommentPageList, deleteComment, examineComment} from '@/api/admin/comment'
 import FormDialog from '@/components/FormDialog.vue'
 // 评论详情对话框是否展示

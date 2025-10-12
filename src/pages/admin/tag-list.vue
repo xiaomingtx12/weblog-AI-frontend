@@ -37,7 +37,11 @@
                     </template>
                 </el-table-column>
                 <el-table-column prop="articlesTotal" label="文章数" width="100" />
-                <el-table-column prop="createTime" label="创建时间" width="180" />
+              <el-table-column prop="createTime" label="创建时间" width="180">
+                <template #default="scope">
+                  {{ formatDate(scope.row.createTime) }}
+                </template>
+              </el-table-column>
                 <el-table-column label="操作">
                     <template #default="scope">
                         <el-button type="danger" size="small" @click="deleteTagSubmit(scope.row)">
@@ -85,7 +89,7 @@ import { Search, RefreshRight } from '@element-plus/icons-vue'
 import { ref, reactive,nextTick } from 'vue';
 import moment from 'moment'
 import { getTagPageList,addTag,deleteTag } from '@/api/admin/tag'
-import { showMessage, showModel } from '@/composables/utils'
+import {formatDate, showMessage, showModel} from '@/composables/utils'
 import FormDialog from '@/components/FormDialog.vue'
 
 // 查询条件：开始结束时间

@@ -43,7 +43,11 @@
         <el-table-column prop="phone" label="手机号"/>
         <el-table-column prop="email" label="邮箱"/>
         <el-table-column prop="applyReason" label="申请理由"/>
-        <el-table-column prop="createTime" label="申请时间" width="200"/>
+        <el-table-column prop="createTime" label="申请时间" width="180">
+          <template #default="scope">
+            {{ formatDate(scope.row.createTime) }}
+          </template>
+        </el-table-column>
         <el-table-column prop="status" label="状态">
           <template #default="scope">
             <el-tag type="warning" v-if="scope.row.status == 0">待审核</el-tag>
@@ -134,7 +138,7 @@
 import {ref, reactive} from 'vue'
 import {Search, RefreshRight, Delete, Edit, Tickets} from '@element-plus/icons-vue'
 import moment from 'moment'
-import {showMessage, showModel} from '@/composables/utils'
+import {formatDate, showMessage, showModel} from '@/composables/utils'
 import {getAuthorPageList, deleteAuthorApply, examineAuthorApply} from '@/api/admin/author'
 import FormDialog from '@/components/FormDialog.vue'
 // 申请详情对话框是否展示

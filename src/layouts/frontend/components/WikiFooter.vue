@@ -6,8 +6,8 @@
       class="w-full mx-auto max-w-screen-2xl py-6 px-4 md:flex md:items-center md:justify-between"
     >
       <span class="text-sm text-gray-500 sm:text-center dark:text-gray-400"
-        >© 2023
-        <a href="https://www.quanxiaoha.com/" class="hover:underline">芦小明</a
+        >© 2025
+        <a href="https://www.luxiaoming.com/" class="hover:underline">芦小明</a
         >. All Rights Reserved.
       </span>
       <ul

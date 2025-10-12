@@ -121,7 +121,6 @@ const rules = {
     { min: 1, max: 40, message: '文章标题要求大于1个字符，小于40个字符', trigger: 'blur' },
   ],
   content: [{ required: true }],
-  cover: [{ required: true }],
   categoryId: [{ required: true, message: '请选择文章分类', trigger: 'blur' }],
   tags: [{ required: true, message: '请选择文章标签', trigger: 'blur' }],
 }

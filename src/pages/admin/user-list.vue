@@ -51,7 +51,11 @@
             <el-tag v-else>普通用户</el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="createTime" label="创建时间" width="180" />
+        <el-table-column prop="createTime" label="创建时间" width="180">
+          <template #default="scope">
+            {{ formatDate(scope.row.createTime) }}
+          </template>
+        </el-table-column>
         <el-table-column label="操作" width="280">
           <template #default="scope">
             <el-button size="small"  @click="handleEditRole(scope.row)">
@@ -112,7 +116,7 @@
 import { ref, reactive } from 'vue'
 import { Search, RefreshRight, Delete ,Edit } from '@element-plus/icons-vue'
 import { getUserList, updateUserRole, deleteUser } from '@/api/admin/user'
-import { showMessage, showModel } from '@/composables/utils'
+import {formatDate, showMessage, showModel} from '@/composables/utils'
 import moment from 'moment'
 
 // 表格数据

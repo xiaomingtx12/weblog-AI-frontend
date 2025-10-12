@@ -62,7 +62,7 @@ const props = defineProps({
   // 默认头像
   defaultAvatar: {
     type: String,
-    default: ''
+    default: 'http://img.luxiaoming.com:9000/weblog/11ba34b65fe0457a9ee6eee988e142d8.png'
   },
   // 是否显示关注按钮
   showFollowButton: {

@@ -35,8 +35,22 @@ export function showModel(content = '提示内容', type = 'warning', title = ''
 
 // 格式化日期数组
 export function formatDate(dateArray) {
-    if (!dateArray || dateArray.length < 3) return ''
+    if (!dateArray || dateArray.length < 2) return ''
 
-    const [year, month, day] = dateArray
-    return `${year}年${month}月${day}日`
+    const [year, month, day, hour, minute, second] = dateArray
+
+    if (day !== undefined) {
+        // 年月日格式
+        let result = `${year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`
+
+        // 如果有时分秒，则添加时间部分
+        if (hour !== undefined && minute !== undefined && second !== undefined) {
+            result += ` ${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}:${second.toString().padStart(2, '0')}`
+        }
+
+        return result
+    } else {
+        // 年月格式
+        return `${year}-${month.toString().padStart(2, '0')}`
+    }
 }

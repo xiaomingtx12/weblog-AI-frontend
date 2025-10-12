@@ -49,7 +49,11 @@
             />
           </template>
         </el-table-column>
-        <el-table-column prop="createTime" label="发布时间" />
+        <el-table-column prop="createTime" label="发布时间" width="180">
+          <template #default="scope">
+            {{ formatDate(scope.row.createTime) }}
+          </template>
+        </el-table-column>
         <el-table-column prop="isPublish" label="是否发布" >
           <template #default="scope">
             <el-switch
@@ -157,7 +161,7 @@ import { getWikiPageList, addWiki, updateWikiIsTop, updateWikiIsPublish, deleteW
 import FormDialog from '@/components/FormDialog.vue'
 import WikiCatalogEditDialog from '@/components/WikiCatalogEditDialog.vue'
 import { uploadFile } from '@/api/admin/file'
-import { showMessage, showModel } from '@/composables/utils'
+import {formatDate, showMessage, showModel} from '@/composables/utils'
 
 // 模糊搜索的知识库标题
 const searchWikiTitle = ref('')
