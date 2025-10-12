@@ -32,3 +32,11 @@ export function showModel(content = '提示内容', type = 'warning', title = ''
         }
     )
 }
+
+// 格式化日期数组
+export function formatDate(dateArray) {
+    if (!dateArray || dateArray.length < 3) return ''
+
+    const [year, month, day] = dateArray
+    return `${year}年${month}月${day}日`
+}

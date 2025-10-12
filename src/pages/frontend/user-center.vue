@@ -39,7 +39,7 @@
                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                           d="M5 1v3m5-3v3m5-3v3M1 7h18M5 11h10M2 3h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/>
                   </svg>
-                  加入于 {{ userInfo?.createTime || '1949-10-01' }}
+                  加入于 {{ formatDate(userInfo?.createTime) || '1949-10-01' }}
                 </span>
                 <!-- 关注数和粉丝数统计 -->
                 <span class="mr-4 cursor-pointer" @click="activeTab = 'follow'">
@@ -213,7 +213,7 @@
                 <div class="flex justify-between items-start">
                   <div>
                     <p class="font-medium text-gray-900 dark:text-white">{{ article.authorName }} 写了这篇文章 ·
-                      {{ article.createTime }}</p>
+                      {{ formatDate(article.createTime) }}</p>
                     <h3 @click="goArticleDetailPage(article.articleId )"
                         class="mt-2 text-lg font-bold text-gray-900 dark:text-white cursor-pointer hover:text-blue-600">
                       {{ article.title }}</h3>
@@ -252,7 +252,7 @@
                   {{ article.title }}</h3>
                 <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">{{ article.summary }}</p>
                 <div class="mt-2 flex items-center text-xs text-gray-500 dark:text-gray-400">
-                  <span class="mr-3">{{ article.createTime }}</span>
+                  <span class="mr-3">{{ formatDate(article.createTime) }}</span>
                   <span class="mr-3">
               <svg class="inline w-3 h-3 mr-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                    stroke="currentColor">
@@ -304,7 +304,7 @@
                   <div class="flex items-center text-xs text-gray-500 dark:text-gray-400">
 
                     <span class="mr-3">作者: {{ article.authorName }}</span>
-                    <span class="mr-3">{{ article.createTime }}</span>
+                    <span class="mr-3">{{ formatDate(article.createTime) }}</span>
                   </div>
                   <button @click="handleCancelCollectArticle(article.articleId)"
                           class="px-3 py-1 text-sm font-medium text-red-600 bg-red-50 rounded-lg hover:bg-red-100">
@@ -499,6 +499,7 @@ import { undoThumb, findThumbList } from '@/api/frontend/thumb'
 import {ElMessage} from 'element-plus'
 import {useUserStore} from "@/stores/user.js";
 import { listArticleRank,listAuthorRank } from '@/api/frontend/rank'
+import {formatDate} from "@/composables/utils.js";
 
 // 引入了用户 Store
 const userStore = useUserStore()

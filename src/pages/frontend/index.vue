@@ -340,7 +340,7 @@ import { searchTags, getTagSelectList} from '@/api/admin/tag'
 import { publishArticle } from '@/api/admin/article'
 // 引入申请成为作者组件
 import ApplyAuthor from '@/components/ApplyAuthor.vue'
-import {showMessage} from "@/composables/utils.js";
+import {formatDate,showMessage} from "@/composables/utils.js";
 import {useUserStore} from "@/stores/user.js";
 import {listArticleRank, listAuthorRank} from "@/api/frontend/rank.js";
 
@@ -652,13 +652,6 @@ onMounted(() => {
   getTopAuthors()
   initTooltips();
 })
-
-const formatDate = (dateArray) => {
-  if (!dateArray || dateArray.length < 3) return ''
-  
-  const [year, month, day] = dateArray
-  return `${year}年${month}月${day}日`
-}
 </script>
 
 <style scoped>

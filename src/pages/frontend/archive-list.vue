@@ -29,7 +29,7 @@
                                                 stroke-width="2"
                                                 d="M5 1v3m5-3v3m5-3v3M1 7h18M5 11h10M2 3h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" />
                                         </svg>
-                                        {{ article.createDate }}
+                                        {{ formatDate(article.createDate) }}
                                     </span>
                                 </div>
                             </a>
@@ -109,6 +109,7 @@ import CategoryListCard from '@/layouts/frontend/components/CategoryListCard.vue
 import { getArchivePageList } from '@/api/frontend/archive'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
+import {formatDate} from "@/composables/utils.js";
 // 引入路由
 const router = useRouter()
 // 文章归档
