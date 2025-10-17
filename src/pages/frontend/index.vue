@@ -25,17 +25,19 @@
           <div
               v-if="articles && articles.length > 0"
               v-for="(article, index) in articles" :key="index"
-               class="p-4 bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition-shadow dark:bg-gray-800 dark:border-gray-700 animate__animated animate__fadeInUp">
+               class="p-4 bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition-shadow dark:bg-gray-800 dark:border-gray-700 animate__animated animate__fadeInUp"
+              @click="goArticleDetailPage(article.id)"
+          >
             <div class="flex flex-col md:flex-row">
               <!-- 文章内容部分 -->
               <div class="flex-1">
                 <h2 class="mb-2 text-xl font-bold tracking-tight text-gray-900 dark:text-white">
-                  <a @click="goArticleDetailPage(article.id)" class="cursor-pointer hover:text-blue-600 dark:hover:text-blue-400">
+                  <a @click.stop="goArticleDetailPage(article.id)" class="cursor-pointer hover:text-blue-600 dark:hover:text-blue-400">
                     {{ article.title }}
                   </a>
                 </h2>
                 <p class="mb-3 text-sm text-gray-600 dark:text-gray-400">{{ article.summary }}</p>
-                
+
                 <!-- 文章元信息 -->
                 <div class="flex items-center text-xs text-gray-500 dark:text-gray-400">
                   <!-- 作者信息 -->
@@ -43,17 +45,17 @@
                     <img class="w-5 h-5 rounded-full mr-1" :src="article.avatar || blogSettingsStore.blogSettings.avatar" alt="作者头像">
                     <span>{{ article.authorName || '匿名用户' }}</span>
                   </div>
-                  
+
                   <!-- 分类 -->
                   <div class="flex items-center mr-4" v-if="article.category">
                     <svg class="w-3 h-3 mr-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 18">
                       <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5v11a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H1Zm0 0V2a1 1 0 0 1 1-1h5.443a1 1 0 0 1 .8.4l2.7 3.6H1Z"/>
                     </svg>
-                    <a @click="goCategoryArticleListPage(article.category.id, article.category.name)" class="hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer">
+                    <a @click.stop="goCategoryArticleListPage(article.category.id, article.category.name)" class="hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer">
                       {{ article.category.name }}
                     </a>
                   </div>
-                  
+
                   <!-- 发布时间 -->
                   <div class="flex items-center mr-4">
                     <svg class="w-3 h-3 mr-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
@@ -61,15 +63,15 @@
                     </svg>
                     {{ formatDate(article.createDate) }}
                   </div>
-                  
-                  <!-- 点赞数 -->
-                  <div class="flex items-center mr-4">
-                    <svg class="w-3 h-3 mr-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" />
-                    </svg>
-                    {{ article.thumbTotal || 0 }}
-                  </div>
-                  
+
+<!--                  &lt;!&ndash; 点赞数 &ndash;&gt;-->
+<!--                  <div class="flex items-center mr-4">-->
+<!--                    <svg class="w-3 h-3 mr-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">-->
+<!--                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" />-->
+<!--                    </svg>-->
+<!--                    {{ article.thumbTotal || 0 }}-->
+<!--                  </div>-->
+
                   <!-- 浏览量 -->
                   <div class="flex items-center">
                     <svg class="w-3 h-3 mr-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -79,17 +81,17 @@
                     {{ article.readTotal || 0 }}
                   </div>
                 </div>
-                
+
                 <!-- 标签 -->
                 <div class="mt-3 flex flex-wrap">
                   <span v-for="(tag, tagIndex) in article.tags" :key="tagIndex"
-                        @click="goTagArticleListPage(tag.id, tag.name)" 
+                        @click.stop="goTagArticleListPage(tag.id, tag.name)"
                         class="cursor-pointer bg-gray-100 text-gray-800 text-xs font-medium mr-2 px-2.5 py-0.5 rounded hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600">
                     {{ tag.name }}
                   </span>
                 </div>
               </div>
-              
+
               <!-- 文章封面图 -->
               <div class="md:ml-4 mt-3 md:mt-0" v-if="article.cover">
                 <img @click="goArticleDetailPage(article.id)" class="h-24 w-36 object-cover rounded cursor-pointer" :src="article.cover" alt="文章封面">
@@ -168,22 +170,22 @@
           <!-- 博主信息已弃用 ,增加到个人中心-->
 <!--          <UserInfoCard></UserInfoCard>-->
           <!-- 作者榜单 -->
-          <AuthorRankList
-              title="作者榜"
-              :authors="topAuthors"
-              :default-avatar="blogSettingsStore.blogSettings.avatar"
-              :show-follow-button="false"
-              @follow="followAuthor"
-              @user-click="goUserCenter"
-          />
+<!--          <AuthorRankList-->
+<!--              title="作者榜"-->
+<!--              :authors="topAuthors"-->
+<!--              :default-avatar="blogSettingsStore.blogSettings.avatar"-->
+<!--              :show-follow-button="false"-->
+<!--              @follow="followAuthor"-->
+<!--              @user-click="goUserCenter"-->
+<!--          />-->
 
           <!-- 文章榜单 -->
-          <ArticleRankList
-              class="mt-4"
-              title="文章榜"
-              :articles="hotArticles"
-              @article-click="handleArticleClick"
-          />
+<!--          <ArticleRankList-->
+<!--              class="mt-4"-->
+<!--              title="文章榜"-->
+<!--              :articles="hotArticles"-->
+<!--              @article-click="handleArticleClick"-->
+<!--          />-->
           <!-- AI助手组件 -->
           <AIHelper
               ref="aiHelperRef"
@@ -192,10 +194,10 @@
 
           
           <!-- 分类 ，不好看-->
-<!--          <CategoryListCard></CategoryListCard>-->
+          <CategoryListCard></CategoryListCard>
           
           <!-- 标签 -->
-<!--          <TagListCard></TagListCard>-->
+          <TagListCard></TagListCard>
         </div>
       </aside>
     </div>
@@ -655,8 +657,8 @@ const openArticlePublishDialog = () => {
 
 // initialize components based on data attribute selectors
 onMounted(() => {
-  getHotArticles()
-  getTopAuthors()
+  // getHotArticles()
+  // getTopAuthors()
   initTooltips()
   getArticles(current.value) // 根据已恢复的 current 加载数据
 })

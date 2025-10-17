@@ -110,7 +110,7 @@
       <div class="mt-10 flex justify-center">
         <el-pagination v-model:current-page="current" v-model:page-size="size" :page-sizes="[10, 20, 50]"
                        :small="false" :background="true" layout="total, sizes, prev, pager, next, jumper" :total="total"
-                       @size-change="handleSizeChange" @current-change="getTableData"/>
+                       @size-change="handleSizeChange" @current-change="handleCurrentChange"/>
       </div>
 
     </el-card>
@@ -282,6 +282,46 @@ import ArticlePublishDialog from '@/components/ArticlePublishDialog.vue'
 // 默认封面图片
 const defaultCoverImage = ref('https://via.placeholder.com/100x60?text=暂无封面')
 
+// script：初始化时从 localStorage 读取
+const current = ref(parseInt(localStorage.getItem('articleListCurrent') || '1'))
+const size = ref(parseInt(localStorage.getItem('articleListSize') || '10'))
+// script：新增页码变更处理（记忆页码）
+const handleCurrentChange = (page) => {
+  current.value = page
+  localStorage.setItem('articleListCurrent', String(page))
+  getTableData()
+}
+// script：修改每页数量变更处理（记忆并重置到第 1 页）
+const handleSizeChange = (chooseSize) => {
+  size.value = chooseSize
+  localStorage.setItem('articleListSize', String(chooseSize))
+  current.value = 1
+  localStorage.setItem('articleListCurrent', '1')
+  getTableData()
+}
+// script：取数成功后再同步一次（确保与服务端返回一致）
+function getTableData() {
+  tableLoading.value = true
+  getArticlePageList({
+    current: current.value,
+    size: size.value,
+    startDate: startDate.value,
+    endDate: endDate.value,
+    title: searchArticleTitle.value
+  })
+      .then((res) => {
+        if (res.success == true) {
+          tableData.value = res.data
+          current.value = res.current
+          size.value = res.size
+          total.value = res.total
+          // 同步记忆
+          localStorage.setItem('articleListCurrent', String(current.value))
+          localStorage.setItem('articleListSize', String(size.value))
+        }
+      })
+      .finally(() => (tableLoading.value = false))
+}
 // 点击置顶事件
 const handleIsTopChange = (row) => {
   updateArticleIsTop({id: row.id, isTop: row.isTop}).then((res) => {
@@ -508,44 +548,44 @@ const tableLoading = ref(false)
 // 表格数据
 const tableData = ref([])
 // 当前页码，给了一个默认值 1
-const current = ref(1)
+// const current = ref(1)
 // 总数据量，给了个默认值 0
 const total = ref(0)
 // 每页显示的数据量，给了个默认值 10
-const size = ref(10)
+// const size = ref(10)
 
 
 // 获取分页数据
-function getTableData() {
-  // 显示表格 loading
-  tableLoading.value = true
-  // 调用后台分页接口，并传入所需参数
-  getArticlePageList({
-    current: current.value,
-    size: size.value,
-    startDate: startDate.value,
-    endDate: endDate.value,
-    title: searchArticleTitle.value
-  })
-      .then((res) => {
-        if (res.success == true) {
-          tableData.value = res.data
-          current.value = res.current
-          size.value = res.size
-          total.value = res.total
-        }
-      })
-      .finally(() => tableLoading.value = false) // 隐藏表格 loading
-}
+// function getTableData() {
+//   // 显示表格 loading
+//   tableLoading.value = true
+//   // 调用后台分页接口，并传入所需参数
+//   getArticlePageList({
+//     current: current.value,
+//     size: size.value,
+//     startDate: startDate.value,
+//     endDate: endDate.value,
+//     title: searchArticleTitle.value
+//   })
+//       .then((res) => {
+//         if (res.success == true) {
+//           tableData.value = res.data
+//           current.value = res.current
+//           size.value = res.size
+//           total.value = res.total
+//         }
+//       })
+//       .finally(() => tableLoading.value = false) // 隐藏表格 loading
+// }
 
 getTableData()
 
-// 每页展示数量变更事件
-const handleSizeChange = (chooseSize) => {
-  console.log('选择的页码' + chooseSize)
-  size.value = chooseSize
-  getTableData()
-}
+// // 每页展示数量变更事件
+// const handleSizeChange = (chooseSize) => {
+//   console.log('选择的页码' + chooseSize)
+//   size.value = chooseSize
+//   getTableData()
+// }
 // 跳转文章详情页
 const goArticleDetailPage = (articleId) => {
   router.push('/article/' + articleId)

@@ -24,6 +24,9 @@
                         fill="#F9D523" p-id="21577"></path>
                 </svg>
                 分类
+              <span class="ml-2 text-gray-600 font-normal dark:text-gray-300"
+              >( {{ categories.length }} )</span
+              >
             </h2>
             <span class="grow"></span>
 

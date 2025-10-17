@@ -4,85 +4,85 @@
   <main class="container max-w-screen-xl mx-auto px-4 md:px-6 py-4">
 
     <!-- 左侧互动按钮栏 -->
-    <div class="hidden md:flex flex-col fixed right-[calc(69%+350px)] top-1/3 z-10 space-y-3">
-      <div class="flex flex-col items-center">
-        <!-- 点赞按钮 -->
-        <button @click="handleLike"
-                class="w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center hover:bg-gray-100 hover:scale-110 transition-all relative dark:bg-gray-800 dark:hover:bg-gray-700 border border-gray-100 dark:border-gray-700"
-                :class="{ 'bg-red-50 dark:bg-red-900/20': isLiked }">
-          <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
-               viewBox="0 0 24 24" stroke="currentColor"
-               :class="{ 'text-red-500 dark:text-red-400': isLiked, 'text-gray-500 dark:text-gray-400': !isLiked }">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"/>
-          </svg>
-          <span
-                class="absolute -top-2 -right-2 bg-blue-100 text-blue-800 text-xs font-medium px-2 py-0.5 rounded-full dark:bg-blue-900 dark:text-blue-300">{{
-              likeCount
-            }}</span>
-        </button>
-        <span class="text-xs text-gray-500 mt-1 dark:text-gray-400">点赞</span>
-      </div>
+<!--    <div class="hidden md:flex flex-col fixed right-[calc(69%+350px)] top-1/3 z-10 space-y-3">-->
+<!--      <div class="flex flex-col items-center">-->
+<!--        &lt;!&ndash; 点赞按钮 &ndash;&gt;-->
+<!--        <button @click="handleLike"-->
+<!--                class="w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center hover:bg-gray-100 hover:scale-110 transition-all relative dark:bg-gray-800 dark:hover:bg-gray-700 border border-gray-100 dark:border-gray-700"-->
+<!--                :class="{ 'bg-red-50 dark:bg-red-900/20': isLiked }">-->
+<!--          <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"-->
+<!--               viewBox="0 0 24 24" stroke="currentColor"-->
+<!--               :class="{ 'text-red-500 dark:text-red-400': isLiked, 'text-gray-500 dark:text-gray-400': !isLiked }">-->
+<!--            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"-->
+<!--                  d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"/>-->
+<!--          </svg>-->
+<!--          <span-->
+<!--                class="absolute -top-2 -right-2 bg-blue-100 text-blue-800 text-xs font-medium px-2 py-0.5 rounded-full dark:bg-blue-900 dark:text-blue-300">{{-->
+<!--              likeCount-->
+<!--            }}</span>-->
+<!--        </button>-->
+<!--        <span class="text-xs text-gray-500 mt-1 dark:text-gray-400">点赞</span>-->
+<!--      </div>-->
 
-      <div class="flex flex-col items-center">
-        <!-- 评论按钮 -->
-        <button @click="scrollToComment"
-                class="w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center hover:bg-gray-100 hover:scale-110 transition-all relative dark:bg-gray-800 dark:hover:bg-gray-700 border border-gray-100 dark:border-gray-700"
-                :class="{ 'bg-blue-50 dark:bg-blue-900/20': commentCount > 0 }">
-          <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
-               viewBox="0 0 24 24" stroke="currentColor"
-               :class="{ 'text-blue-500 dark:text-blue-400': commentCount > 0, 'text-gray-500 dark:text-gray-400': commentCount === 0 }">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
-          </svg>
-          <span v-if="commentCount !== undefined"
-                class="absolute -top-2 -right-2 bg-blue-100 text-blue-800 text-xs font-medium px-2 py-0.5 rounded-full dark:bg-blue-900 dark:text-blue-300">{{ commentCount }}</span>
-        </button>
-        <span class="text-xs text-gray-500 mt-1 dark:text-gray-400">评论</span>
-      </div>
-      <div class="flex flex-col items-center">
-        <!-- 收藏按钮 -->
-        <button @click="handleCollect"
-                class="w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center hover:bg-gray-100 hover:scale-110 transition-all relative dark:bg-gray-800 dark:hover:bg-gray-700 border border-gray-100 dark:border-gray-700"
-                :class="{ 'bg-blue-50 dark:bg-blue-900/20': isCollected }">
-          <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
-               viewBox="0 0 24 24" stroke="currentColor"
-               :class="{ 'text-blue-500 dark:text-blue-400': isCollected, 'text-gray-500 dark:text-gray-400': !isCollected }">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
-          </svg>
-          <span
-                class="absolute -top-2 -right-2 bg-blue-100 text-blue-800 text-xs font-medium px-2 py-0.5 rounded-full dark:bg-blue-900 dark:text-blue-300">{{ collectCount }}</span>
-        </button>
-        <span class="text-xs text-gray-500 mt-1 dark:text-gray-400">收藏</span>
-      </div>
+<!--      <div class="flex flex-col items-center">-->
+<!--        &lt;!&ndash; 评论按钮 &ndash;&gt;-->
+<!--        <button @click="scrollToComment"-->
+<!--                class="w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center hover:bg-gray-100 hover:scale-110 transition-all relative dark:bg-gray-800 dark:hover:bg-gray-700 border border-gray-100 dark:border-gray-700"-->
+<!--                :class="{ 'bg-blue-50 dark:bg-blue-900/20': commentCount > 0 }">-->
+<!--          <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"-->
+<!--               viewBox="0 0 24 24" stroke="currentColor"-->
+<!--               :class="{ 'text-blue-500 dark:text-blue-400': commentCount > 0, 'text-gray-500 dark:text-gray-400': commentCount === 0 }">-->
+<!--            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"-->
+<!--                  d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>-->
+<!--          </svg>-->
+<!--          <span v-if="commentCount !== undefined"-->
+<!--                class="absolute -top-2 -right-2 bg-blue-100 text-blue-800 text-xs font-medium px-2 py-0.5 rounded-full dark:bg-blue-900 dark:text-blue-300">{{ commentCount }}</span>-->
+<!--        </button>-->
+<!--        <span class="text-xs text-gray-500 mt-1 dark:text-gray-400">评论</span>-->
+<!--      </div>-->
+<!--      <div class="flex flex-col items-center">-->
+<!--        &lt;!&ndash; 收藏按钮 &ndash;&gt;-->
+<!--        <button @click="handleCollect"-->
+<!--                class="w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center hover:bg-gray-100 hover:scale-110 transition-all relative dark:bg-gray-800 dark:hover:bg-gray-700 border border-gray-100 dark:border-gray-700"-->
+<!--                :class="{ 'bg-blue-50 dark:bg-blue-900/20': isCollected }">-->
+<!--          <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"-->
+<!--               viewBox="0 0 24 24" stroke="currentColor"-->
+<!--               :class="{ 'text-blue-500 dark:text-blue-400': isCollected, 'text-gray-500 dark:text-gray-400': !isCollected }">-->
+<!--            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"-->
+<!--                  d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>-->
+<!--          </svg>-->
+<!--          <span-->
+<!--                class="absolute -top-2 -right-2 bg-blue-100 text-blue-800 text-xs font-medium px-2 py-0.5 rounded-full dark:bg-blue-900 dark:text-blue-300">{{ collectCount }}</span>-->
+<!--        </button>-->
+<!--        <span class="text-xs text-gray-500 mt-1 dark:text-gray-400">收藏</span>-->
+<!--      </div>-->
 
-      <div class="flex flex-col items-center">
-        <!-- 分享按钮 -->
-        <button @click="handleShare"
-                class="w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center hover:bg-gray-100 hover:scale-110 transition-all dark:bg-gray-800 dark:hover:bg-gray-700 border border-gray-100 dark:border-gray-700">
-          <svg class="w-5 h-5 text-gray-500 dark:text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none"
-               viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
-          </svg>
-        </button>
-        <span class="text-xs text-gray-500 mt-1 dark:text-gray-400">分享</span>
-      </div>
+<!--      <div class="flex flex-col items-center">-->
+<!--        &lt;!&ndash; 分享按钮 &ndash;&gt;-->
+<!--        <button @click="handleShare"-->
+<!--                class="w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center hover:bg-gray-100 hover:scale-110 transition-all dark:bg-gray-800 dark:hover:bg-gray-700 border border-gray-100 dark:border-gray-700">-->
+<!--          <svg class="w-5 h-5 text-gray-500 dark:text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none"-->
+<!--               viewBox="0 0 24 24" stroke="currentColor">-->
+<!--            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"-->
+<!--                  d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>-->
+<!--          </svg>-->
+<!--        </button>-->
+<!--        <span class="text-xs text-gray-500 mt-1 dark:text-gray-400">分享</span>-->
+<!--      </div>-->
 
-      <div class="flex flex-col items-center">
-        <!-- 举报按钮 -->
-        <button @click="handleReport"
-                class="w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center hover:bg-gray-100 hover:scale-110 transition-all dark:bg-gray-800 dark:hover:bg-gray-700 border border-gray-100 dark:border-gray-700">
-          <svg class="w-5 h-5 text-gray-500 dark:text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none"
-               viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-          </svg>
-        </button>
-        <span class="text-xs text-gray-500 mt-1 dark:text-gray-400">举报</span>
-      </div>
-    </div>
+<!--      <div class="flex flex-col items-center">-->
+<!--        &lt;!&ndash; 举报按钮 &ndash;&gt;-->
+<!--        <button @click="handleReport"-->
+<!--                class="w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center hover:bg-gray-100 hover:scale-110 transition-all dark:bg-gray-800 dark:hover:bg-gray-700 border border-gray-100 dark:border-gray-700">-->
+<!--          <svg class="w-5 h-5 text-gray-500 dark:text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none"-->
+<!--               viewBox="0 0 24 24" stroke="currentColor">-->
+<!--            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"-->
+<!--                  d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>-->
+<!--          </svg>-->
+<!--        </button>-->
+<!--        <span class="text-xs text-gray-500 mt-1 dark:text-gray-400">举报</span>-->
+<!--      </div>-->
+<!--    </div>-->
 
     <!-- grid 表格布局，分为 4 列 -->
     <div class="grid grid-cols-4 gap-7">
@@ -107,7 +107,6 @@
 
               <!-- 文章标题 -->
               <h1 class="font-bold text-4xl md:text-5xl mb-8 dark:text-white">{{ article.title }}</h1>
-
               <!-- Meta 信息 -->
               <div class="flex gap-3 md:gap-6 text-gray-400 items-center text-sm">
                 <!-- 字数 -->
@@ -264,8 +263,8 @@
       <!-- 右边侧边栏，占用一列 -->
       <aside class="col-span-4 md:col-span-1">
         <div>
-          <!-- 博主信息 -->
-          <UserInfoCard :user-info="userInfo" :user-id="article.userId" :is-following="isFollowingAuthor" @follow-change="handleFollowChange"></UserInfoCard>
+<!--          &lt;!&ndash; 博主信息 &ndash;&gt;-->
+<!--          <UserInfoCard :user-info="userInfo" :user-id="article.userId" :is-following="isFollowingAuthor" @follow-change="handleFollowChange"></UserInfoCard>-->
 
           <!-- 分类 -->
           <CategoryListCard></CategoryListCard>
@@ -301,8 +300,7 @@ import CategoryListCard from '@/layouts/frontend/components/CategoryListCard.vue
 import ScrollToTopButton from '@/layouts/frontend/components/ScrollToTopButton.vue'
 import Toc from '@/layouts/frontend/components/Toc.vue'
 import {getArticleDetail} from '@/api/frontend/article'
-import {useRoute, useRouter} from 'vue-router'
-import {ref, watch, onMounted, onBeforeUnmount, nextTick} from 'vue'
+import {ref,watch, onMounted, onBeforeUnmount, nextTick} from 'vue'
 import hljs from 'highlight.js'
 import 'highlight.js/styles/tokyo-night-dark.css'
 import {initTooltips} from 'flowbite'
@@ -316,7 +314,10 @@ import {ElMessage} from "element-plus";
 
 import {findUserInfo, findUserProfile} from "@/api/frontend/user.js";
 import {formatDate} from "@/composables/utils.js";
+import { useRoute, useRouter } from 'vue-router'
 
+const route = useRoute()
+const router = useRouter()
 const userStore = useUserStore()
 // 用户信息
 const userInfo = ref({})
@@ -336,8 +337,6 @@ const commentRef = ref(null)
 // 是否是暗黑模式
 const isDark = useDark()
 
-const route = useRoute()
-const router = useRouter()
 // 路由传递过来的文章 ID
 // console.log(route.params.articleId)
 
@@ -362,7 +361,7 @@ function refreshArticleDetail(articleId) {
       isFollowingAuthor.value = res.data.followingAuthor || false
       //获取作者信息，把作者信息赋值给userInfo传递给子组件
       // getUserProfile()
-      getUserInfo()
+      // getUserInfo()
       // 初始化点赞状态
       isLiked.value = res.data.thumb || false
       likeCount.value = res.data.thumbNum || 0
@@ -419,7 +418,6 @@ function refreshArticleDetail(articleId) {
 }
 
 refreshArticleDetail(route.params.articleId)
-
 //获取用户信息   此处传递的是文章作者的userId
 const getUserInfo = () => {
   findUserInfo({userId: article.value.userId}).then((res) => {

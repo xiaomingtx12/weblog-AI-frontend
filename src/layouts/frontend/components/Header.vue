@@ -66,18 +66,18 @@
                   进入后台
                 </a>
               </li>
-              <li>
-                <a @click="goUserDetail(userStore.userInfo.userId)"
-                   class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">
-                  <svg class="inline w-3 h-3 mb-[2px] mr-1 text-gray-700 dark:text-white"
-                       aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
-                       viewBox="0 0 20 20">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                          d="M10 19a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/>
-                  </svg>
-                  个人中心
-                </a>
-              </li>
+<!--              <li>-->
+<!--                <a @click="goUserDetail(userStore.userInfo.userId)"-->
+<!--                   class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">-->
+<!--                  <svg class="inline w-3 h-3 mb-[2px] mr-1 text-gray-700 dark:text-white"-->
+<!--                       aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"-->
+<!--                       viewBox="0 0 20 20">-->
+<!--                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"-->
+<!--                          d="M10 19a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/>-->
+<!--                  </svg>-->
+<!--                  个人中心-->
+<!--                </a>-->
+<!--              </li>-->
               <li>
                 <a @click="showLogoutModal = true"
                    class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white cursor-pointer">
